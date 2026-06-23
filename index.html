@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LostSignalvtg - Urban Cyber Streetwear</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        y2k: ['Orbitron', 'sans-serif'],
+                        syne: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            celeste: '#00f0ff',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            background-color: #000; 
+            color: #cbeeff;
+            background-image: radial-gradient(circle at 2px 2px, rgba(0, 240, 255, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #00f0ff; }
+        
+        .bg-noise {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                        url('https://www.dropbox.com/scl/fi/czb6ofz2b2plxnseh9b9m/25efdd6c-3b4d-4453-87f7-6e7812f4d05e.png?rlkey=65aqnoner9rbxow8s5x5anmjm&st=b13iyz3o&raw=1');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: 0.45;
+        }
+
+        .holo-card { 
+            border: 1px solid rgba(0, 240, 255, 0.2); 
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+            background: rgba(0,0,0,0.6);
+        }
+        .holo-card:hover { 
+            border-color: #00f0ff; 
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.2); 
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <div class="fixed inset-0 z-0 bg-noise pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col min-h-screen">
+        
+        <header class="border-b border-cyber-celeste/20 bg-black/80 backdrop-blur-md sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+                <div class="font-y2k text-2xl sm:text-3xl font-black text-white tracking-tighter">LOSTSIGNAL<span class="text-cyber-celeste">VTG</span></div>
+                <nav class="flex gap-4 sm:gap-8 uppercase font-y2k text-[10px] sm:text-xs tracking-[0.2em]">
+                    <button onclick="renderProducts('all')" class="hover:text-cyber-celeste transition">TODX</button>
+                    <button onclick="renderProducts('jnco')" class="hover:text-cyber-celeste transition hidden sm:block">JNCO</button>
+                    <button onclick="renderProducts('southpole')" class="hover:text-cyber-celeste transition hidden sm:block">SP</button>
+                    <button onclick="renderProducts('streetwear')" class="hover:text-cyber-celeste transition">STW</button>
+                </nav>
+            </div>
+        </header>
+
+        <section class="py-16 sm:py-32 px-4 flex items-center justify-center text-center">
+            <div class="max-w-2xl">
+                <h1 class="text-5xl sm:text-8xl font-black italic text-white mb-6 uppercase tracking-tighter leading-none">LostSignal<span class="text-cyber-celeste">vtg</span></h1>
+                <p class="text-white font-y2k text-xs sm:text-sm mb-10 uppercase tracking-[0.3em] opacity-80">!!Que nadie te diga como vestir!!</p>
+                <a href="#catalogo" class="inline-block px-8 py-3 sm:px-10 sm:py-4 border border-cyber-celeste text-cyber-celeste uppercase font-bold tracking-[0.2em] hover:bg-cyber-celeste hover:text-black transition duration-300">Explorar</a>
+            </div>
+        </section>
+
+        <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex-grow w-full">
+            <div class="mb-8 sm:mb-12 border-l-2 border-cyber-celeste pl-4">
+                <span class="font-y2k text-cyber-celeste text-[10px] sm:text-xs tracking-widest">COLLECTION_001 // ARCHIVE</span>
+            </div>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10"></div>
+        </main>
+
+        <footer class="py-8 text-center text-cyber-celeste/40 font-y2k text-[9px] sm:text-[10px] uppercase tracking-widest">
+            <p>LostSignalvtg &copy; 2026 // Urban Archive</p>
+        </footer>
+
+        <div id="quickview-modal" class="fixed inset-0 z-50 overflow-y-auto hidden flex items-center justify-center p-4">
+            <div onclick="closeQuickview()" class="fixed inset-0 bg-black/90 backdrop-blur-sm"></div>
+            <div class="bg-black border border-cyber-celeste max-w-4xl w-full p-6 sm:p-10 relative z-50">
+                <button onclick="closeQuickview()" class="absolute top-4 right-4 text-cyber-celeste hover:text-white transition text-xl">✕</button>
+                <div class="grid md:grid-cols-2 gap-8 sm:gap-12">
+                    <div class="space-y-4">
+                        <img id="modal-main-image" src="" class="w-full h-64 sm:h-96 object-cover border border-cyber-celeste">
+                        <div id="modal-thumbnails" class="flex gap-4 overflow-x-auto pb-2"></div>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h2 id="modal-title" class="text-2xl sm:text-3xl font-black text-white uppercase mb-4 tracking-tighter"></h2>
+                        <p id="modal-price" class="text-xl sm:text-2xl text-cyber-celeste font-bold mb-4 sm:mb-6"></p>
+                        <p id="modal-description" class="text-xs sm:text-sm text-gray-400 mb-6 sm:mb-8 leading-relaxed"></p>
+                        <button class="w-full bg-cyber-celeste text-black uppercase py-3 sm:py-4 font-bold tracking-widest hover:bg-white transition">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "JNCO flaming Buddah Jeans",
+                category: "jnco",
+                price: 50000,
+                description: "Edición ultra rara. Jeans JNCO con icónico bordado 'Flaming Buddah'. Corte amplio, estilo clásico Y2K urbano.",
+                images: [
+                    "https://www.dropbox.com/scl/fi/24y6a9j4fkkc90cmm0vyd/image_2026-06-22_175520000.png?rlkey=b05471v5hdbj3uspxozeio93p&st=78qnb27x&raw=1",
+                    "https://www.dropbox.com/scl/fi/cw4uugvgn6xca96t1cxns/image_2026-06-22_175612398.png?rlkey=bmwafq5rb2fqjmiskl5zrhi95&st=np3ai736&raw=1"
+                ]
+            },
+            {
+                id: 2,
+                name: "JNCO Hangins",
+                category: "jnco",
+                price: 50000,
+                description: "Estilo clásico de la era dorada Y2K. Los JNCO Hangins ofrecen ese fit ultra ancho que define la silueta urbana.",
+                images: [
+                    "https://www.dropbox.com/scl/fi/rtowb0x71agbzryqgau1y/image_2026-06-22_181230453.png?rlkey=bqqakvjds039jiy2fr1tph4ql&st=e9xzp0fz&raw=1",
+                    "https://www.dropbox.com/scl/fi/k9xv81ob0v1018m77gszb/image_2026-06-22_181300814.png?rlkey=avliahzxzt15ls2warj1ik0iq&st=zq33ow2o&raw=1"
+                ]
+            },
+            {
+                id: 3,
+                name: "JNCO Artistical",
+                category: "jnco",
+                price: 50000,
+                description: "Una pieza de colección. Los JNCO Artistical combinan cortes amplios con detalles visuales únicos del archivo Y2K.",
+                images: [
+                    "https://www.dropbox.com/scl/fi/b1heoy626ttum3icmwy2j/image_2026-06-22_181745684.png?rlkey=jhgtlquk1zkqq1b60muacjknb&st=pn8ybh4w&raw=1",
+                    "https://www.dropbox.com/scl/fi/258xp6wuzu874miyajp4l/image_2026-06-22_181809460.png?rlkey=0jstjh7gddyee1gas8phwbyuz&st=1p21ryjx&raw=1"
+                ]
+            },
+            {
+                id: 4,
+                name: "SouthPole Red tab(negro)",
+                category: "southpole",
+                price: 35000,
+                description: "Clásico pantalón SouthPole con detalles Red Tab. Una pieza fundamental del street wear urbano con estilo atemporal.",
+                images: [
+                    "https://www.dropbox.com/scl/fi/kir5reh2chbs1akw8mupb/image_2026-06-22_184145771.png?rlkey=r8gjki02dj07bg9ykkw9w4cxj&st=mmay33a8&raw=1",
+                    "https://www.dropbox.com/scl/fi/3w6adnnmsoxiyneyqizpv/image_2026-06-22_184233646.png?rlkey=entode0f4h6aryqh0nhnox9o1&st=c0njk2y1&raw=1"
+                ]
+            },
+            {
+                id: 5,
+                name: "Supreme Skull Pile Hoodie",
+                category: "streetwear",
+                price: 48500,
+                description: "Icónica sudadera Supreme con el estampado completo de calaveras 'Skull Pile'. Una pieza altamente buscada en el mercado de reventa.",
+                images: [
+                    "https://www.dropbox.com/scl/fi/3413avrelzlj1pvr2z225/image_2026-06-22_184910611.png?rlkey=94c6ckgxrm8dywvaedupqmof6&st=h9ye7cqf&raw=1",
+                    "https://www.dropbox.com/scl/fi/nip2as725ukez0h1j3683/image_2026-06-22_185003251.png?rlkey=kuqgns914vr3rken2qqdmg6w0&st=70ruc9f5&raw=1",
+                    "https://www.dropbox.com/scl/fi/xjb7k67fo83ptml45ip3q/image_2026-06-22_185021442.png?rlkey=wghzr70u017hb2opc0l5mfh8w&st=6cyk7zgg&raw=1"
+                ]
+            },
+            {
+                id: 6,
+                name: "Famous Stars And Straps",
+                category: "streetwear",
+                price: 48500,
+                description: "Sudadera icónica de Famous Stars and Straps. Estilo urbano crudo y auténtico.",
+                images: [
+                    "https://www.dropbox.com/scl/fi/a1rvqaa8hyo19ujn7wfj7/image_2026-06-22_185646790.png?rlkey=o6nuquwfjiwtg7asr5cyqbrsw&st=3194jp9z&raw=1",
+                    "https://www.dropbox.com/scl/fi/p1phu1tw3yvadiyjznoj5/image_2026-06-22_185716528.png?rlkey=gaozyps99cmrsp81ny31z82zd&st=ib32ufac&raw=1"
+                ]
+            },
+            {
+                id: 7,
+                name: "Cactus Jack x Nike x FC Barcelona Retro Jersey",
+                category: "streetwear",
+                price: "Consultar precio",
+                description: "Camisa de edición especial colaboración Cactus Jack, Nike y FC Barcelona. Estilo retro urbano.",
+                images: [
+                    "https://www.dropbox.com/scl/fi/qgevtcockywzv9jykbef4/image_2026-06-22_190325540.png?rlkey=q3alqf3s9usfz3jaamcn0rt0f&st=0sl314ja&raw=1",
+                    "https://www.dropbox.com/scl/fi/kqwajll2clxj9b5qk1kui/image_2026-06-22_190346593.png?rlkey=b8c61fg9u4ca45p0ywd14qrcu&st=qqptoz9p&raw=1"
+                ]
+            },
+            {
+                id: 8,
+                name: "Carhartt WIP OG Active Jacket 50th DENIM",
+                category: "streetwear",
+                price: "Consultar precio",
+                description: "Chaqueta Carhartt WIP en edición especial 50th DENIM. Una pieza robusta, clásica y altamente coleccionable del workwear elevado a streetwear.",
+                images: [
+                    "https://www.dropbox.com/scl/fi/sl2o0ut6128ntws0axzw3/image_2026-06-22_191517583.png?rlkey=itqz7mm6tje0k1pyohfbdhpoq&st=b8bb62uf&raw=1",
+                    "https://www.dropbox.com/scl/fi/3ug0axwywpw6x3voabxmu/image_2026-06-22_191535560.png?rlkey=xe8kukyqy9nxgn84w7bb6kdxr&st=zmgi152f&raw=1",
+                    "https://www.dropbox.com/scl/fi/7cw1qh3b57p1ooq7w5gj0/image_2026-06-22_191549821.png?rlkey=uiezvpca75bvyh3myx8pe4tgu&st=9rjffmqy&raw=1",
+                    "https://www.dropbox.com/scl/fi/gjiuwrgsb2mjrai6kggbm/image_2026-06-22_191634898.png?rlkey=7pdxojdt69zpxotm9ief2qm15&st=jg54rq03&raw=1"
+                ]
+            }
+        ];
+
+        function formatPrice(price) {
+            if (typeof price === 'string') return price;
+            return price.toLocaleString('es-CR') + ' ₡';
+        }
+
+        function renderProducts(category) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            const filtered = category === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === category);
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p class="text-gray-500 font-y2k tracking-widest text-center col-span-full">NO HAY PRODUCTOS EN ESTA CATEGORÍA // AÚN.</p>`;
+                return;
+            }
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'holo-card p-4 cursor-pointer group';
+                card.onclick = () => openQuickview(product);
+                card.innerHTML = `
+                    <div class="overflow-hidden mb-6 aspect-square">
+                        <img src="${product.images[0]}" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-white font-bold uppercase tracking-widest text-sm mb-1">${product.name}</h3>
+                    <p class="text-cyber-celeste font-y2k text-lg">${formatPrice(product.price)}</p>`;
+                grid.appendChild(card);
+            });
+        }
+
+        function openQuickview(product) {
+            document.getElementById('modal-title').innerText = product.name;
+            document.getElementById('modal-price').innerText = formatPrice(product.price);
+            document.getElementById('modal-description').innerText = product.description;
+            document.getElementById('modal-main-image').src = product.images[0];
+            
+            const thumbs = document.getElementById('modal-thumbnails');
+            thumbs.innerHTML = '';
+            product.images.forEach(img => {
+                const thumb = document.createElement('img');
+                thumb.src = img;
+                thumb.className = 'w-16 h-16 sm:w-20 sm:h-20 object-cover cursor-pointer border border-cyber-celeste hover:border-white transition flex-shrink-0';
+                thumb.onclick = (e) => { e.stopPropagation(); document.getElementById('modal-main-image').src = img; };
+                thumbs.appendChild(thumb);
+            });
+            
+            document.getElementById('quickview-modal').classList.remove('hidden');
+        }
+
+        function closeQuickview() {
+            document.getElementById('quickview-modal').classList.add('hidden');
+        }
+
+        renderProducts('all');
+    </script>
+</body>
+</html>
